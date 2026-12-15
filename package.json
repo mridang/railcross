@@ -8,6 +8,7 @@
     "cypress:open": "cypress open",
     "cypress:run": "cypress run --browser chrome",
     "docs": "typedoc",
+    "docs": "typedoc",
     "deploy": "npm run build && wrangler deploy",
     "dev": "wrangler dev",
     "format": "prettier --write .",
@@ -101,6 +102,9 @@
     "multer": "2.5.0",
     "wrangler": {
       "@cloudflare/workers-types": "$@cloudflare/workers-types"
+    },
+    "typedoc": {
+      "minimatch": "^10.2.5"
     }
   }
 }
