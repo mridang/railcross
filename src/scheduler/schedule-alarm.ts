@@ -76,7 +76,7 @@ export class ScheduleAlarm extends DurableObject {
     }
 
     await this.ctx.storage.setAlarm(
-      nextOccurrence(config.hour, config.timeZone, Date.now()),
+      nextOccurrence(config.hour, config.timeZone, new Date()),
     );
   }
 }

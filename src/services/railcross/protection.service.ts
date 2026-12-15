@@ -3,7 +3,7 @@
  */
 import { Octokit } from '@octokit/rest';
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { ensure } from '../../utils/ensure.js';
+import { requirePresent } from '../../utils/requirePresent.js';
 import { OctokitImpl } from '../github/octokit/types.js';
 
 @Injectable()
@@ -20,7 +20,7 @@ export default class ProtectionService {
   async toggleProtection(
     repositoryName: string,
     installationId: number,
-    lockState: boolean,
+    lockState: 'lock' | 'unlock',
   ) {
     const owner = repositoryName.split('/', 1)[0];
     const repo = repositoryName.split('/', 2)[1];
@@ -77,7 +77,7 @@ export default class ProtectionService {
                     ) ?? [],
                   apps:
                     required_pull_request_reviews.dismissal_restrictions.apps?.map(
-                      (app) => ensure(app?.name),
+                      (app) => requirePresent(app?.name),
                     ) ?? [],
                 }
               : undefined,
@@ -100,7 +100,7 @@ export default class ProtectionService {
                     ) ?? [],
                   apps:
                     required_pull_request_reviews.bypass_pull_request_allowances.apps?.map(
-                      (app) => ensure(app?.name),
+                      (app) => requirePresent(app?.name),
                     ) ?? [],
                 }
               : undefined,

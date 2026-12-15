@@ -162,10 +162,10 @@ export default class SchedulerService {
    * Invoked by the daily cron so alarms always reflect the current configuration.
    * @example
    * ```ts
-   * await scheduler.reRegisterAll();
+   * await scheduler.rearmAll();
    * ```
    */
-  async reRegisterAll(): Promise<void> {
+  async rearmAll(): Promise<void> {
     await setErrorContext({ 'job.name': 'schedule.reregister' });
     // eslint-disable-next-line functional/no-let -- the cursor of each page comes from the page before it
     let cursor: string | undefined;
@@ -195,7 +195,7 @@ export default class SchedulerService {
    * ```
    */
   private async arm(key: string, config: ScheduleConfig): Promise<void> {
-    const fireAt = nextOccurrence(config.hour, config.timeZone, Date.now());
+    const fireAt = nextOccurrence(config.hour, config.timeZone, new Date());
     const stub = this.alarms.get(this.alarms.idFromName(key));
     await stub.arm(fireAt, config);
   }

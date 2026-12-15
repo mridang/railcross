@@ -43,7 +43,7 @@ export default Sentry.withSentry(
     // Daily cron: re-arm every schedule's Durable Object alarm from KV so
     // alarms always reflect the current configuration.
     scheduled(event, env, ctx) {
-      ctx.waitUntil(app.get(SchedulerService).reRegisterAll());
+      ctx.waitUntil(app.get(SchedulerService).rearmAll());
     },
   },
 );

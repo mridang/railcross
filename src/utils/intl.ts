@@ -74,7 +74,7 @@ const counts = new Intl.NumberFormat(LOCALE);
  * countOf(2, 'child', 'children'); // '2 children'
  * ```
  */
-export function countOf(n: number, one: string, many = `${one}s`): string {
+export function countOf(n: number, one: string, many: string): string {
   return `${counts.format(n)} ${plurals.select(n) === 'one' ? one : many}`;
 }
 
@@ -404,31 +404,4 @@ const graphemes = new Intl.Segmenter(LOCALE, { granularity: 'grapheme' });
  */
 export function characterCount(text: string): number {
   return [...graphemes.segment(text)].length;
-}
-
-/**
- * Cuts a text to at most a number of visible characters, ending on a whole word.
- *
- * An ellipsis is added if anything was left off. Counts what a person sees, so
- * an emoji or an accented letter is never cut in half.
- * @param text - The text to shorten.
- * @param limit - The most visible characters to keep before the ellipsis.
- * @returns The original text if it fits, otherwise the shortened text with an ellipsis.
- * @example
- * ```ts
- * truncate('Slow-roasted tomatoes with basil', 20); // 'Slow-roasted…'
- * ```
- */
-export function truncate(text: string, limit: number): string {
-  if (characterCount(text) <= limit) {
-    return text;
-  }
-  const segments = Array.from(words.segment(text), ({ segment }) => segment);
-  const sizes = segments.map((segment) => characterCount(segment));
-  const end = sizes.findIndex(
-    (_, index) =>
-      sizes.slice(0, index + 1).reduce((sum, size) => sum + size, 0) > limit,
-  );
-  const kept = (end === -1 ? segments : segments.slice(0, end)).join('');
-  return `${kept.trimEnd()}…`;
 }

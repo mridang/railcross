@@ -22,7 +22,7 @@ import murmurhash from 'murmurhash';
 import { from, forkJoin, map, switchMap, lastValueFrom, toArray } from 'rxjs';
 import { ConfigService } from '@nestjs/config';
 import { CryptoImpl, FetchImpl } from '@mridang/nestjs-defaults';
-import { ensure } from '../../../utils/ensure.js';
+import { requirePresent } from '../../../utils/requirePresent.js';
 import { doPaginate } from '../octokit/utils/paginate.js';
 import { AuthService } from './auth.service.js';
 import { AuthConfig } from './auth.interfaces.js';
@@ -127,12 +127,12 @@ export class AuthController {
       throw new UnauthorizedException('Invalid state parameter or nonce.');
     }
 
-    const results = ensure(
+    const results = requirePresent(
       await lastValueFrom(
         from(
           this.authService.exchangeCodeForAccessToken(
             this.authConfig,
-            ensure(dto.code),
+            requirePresent(dto.code),
           ),
         ).pipe(
           switchMap((accessToken) => {
@@ -183,7 +183,7 @@ export class AuthController {
       },
       {
         subject: results.user.login,
-        issuer: ensure(process.env.SERVICE_NAME),
+        issuer: requirePresent(process.env.SERVICE_NAME),
         audience: results.repositories
           .filter((repo) => !repo.archived)
           .map((repo) => murmurhash.v3(repo.full_name).toString()),

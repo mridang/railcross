@@ -13,6 +13,6 @@ import crypto from 'node:crypto';
  * hmacSha256('secret', 'payload'); // a 64 character hexadecimal string
  * ```
  */
-export function hmacSha256(key: string, input: string): string {
+export function hmacSha256(key: Uint8Array, input: string): string {
   return crypto.createHmac('sha256', key).update(input).digest('hex');
 }

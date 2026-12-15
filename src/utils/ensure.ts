@@ -10,10 +10,10 @@
  * @throws {Error} When the value is `null` or `undefined`.
  * @example
  * ```ts
- * const token = ensure(process.env['TOKEN']);
+ * const token = requirePresent(process.env['TOKEN']);
  * ```
  */
-export function ensure<T>(value: T | null | undefined): T {
+export function requirePresent<T>(value: T | null | undefined): T {
   if (value === null || value === undefined) {
     throw new Error('Value is null or undefined');
   }

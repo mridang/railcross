@@ -11,7 +11,6 @@
 export interface ScheduleConfig {
   installationId: number;
   repoId: number;
-  repoName: string;
   /** The local hour-of-day (0–23) at which the task fires, minute zero. */
   hour: number;
   /** The IANA timezone the {@link hour} is expressed in. */
@@ -121,9 +120,9 @@ function epochForWallClock(
 export function nextOccurrence(
   hour: number,
   timeZone: string,
-  nowMs: number,
+  nowMs: Date,
 ): number {
-  const today = wallClockParts(timeZone, nowMs);
+  const today = wallClockParts(timeZone, nowMs.getTime());
   const candidate = [0, 1, 2]
     .map((dayOffset) => {
       const day = new Date(
