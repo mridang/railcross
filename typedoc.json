@@ -1,0 +1,20 @@
+{
+  "entryPoints": [
+    "src/utils/intl.ts",
+    "src/utils/ensure.ts",
+    "src/utils/crypto.ts",
+    "src/utils/permissions-policy.ts",
+    "src/utils/observability/context.ts",
+    "src/scheduler/schedule-utilities.ts",
+    "src/services/railcross/railcross.service.ts",
+    "src/services/railcross/scheduler.service.ts",
+    "src/services/railcross/protection.service.ts",
+    "src/services/github/authen/auth.interfaces.ts",
+    "src/services/github/authen/auth.service.ts",
+    "src/services/github/webhook/webhook.interfaces.ts",
+    "src/services/github/octokit/types.ts"
+  ],
+  "out": "build/docs",
+  "tsconfig": "tsconfig.json",
+  "skipErrorChecking": true
+}
